@@ -1,14 +1,18 @@
 package com.Tsheps.VolunteerManagementApp.exception;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import com.Tsheps.VolunteerManagementApp.dto.ExceptionHandlerResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.*;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+
+@RequiredArgsConstructor
 @RestControllerAdvice
 public class GlobalException extends RuntimeException {
-//    public GlobalException(String message) {
-//        super(message);
+    ExceptionHandlerResponse exceptionHandlerResponse;
+//    public GlobalException(String ErrorMessage) {
+//        super(ErrorMessage);
 //    }
 @ExceptionHandler(VolunteerAlreadyExistsException.class)
     public ResponseEntity<String> handleVolunteerAlreadyExistsException(VolunteerAlreadyExistsException vae) {
@@ -27,5 +31,24 @@ public class GlobalException extends RuntimeException {
 @ExceptionHandler(InvalidLoginCredentialsException.class)
     ResponseEntity<String> handleInvalidLoginCredentialsException(InvalidLoginCredentialsException ilce){
     return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(ilce.getMessage());
+}
+
+@ExceptionHandler(UnauthorizedCredentialsException.class)
+    ExceptionHandlerResponse handleUnauthorisedCredentialsException(UnauthorizedCredentialsException uce){
+    HttpStatusCode statusCode = HttpStatus.UNAUTHORIZED;
+    return (exceptionHandlerResponse.builder()
+            .statusCode(statusCode.value())
+            .statusMessage(HttpStatus.UNAUTHORIZED.name())
+            .ErrorMessage(uce.getMessage())
+            .build());
+}
+@ExceptionHandler(UserNotFoundException.class)
+     ExceptionHandlerResponse handleUserNotFoundException(UserNotFoundException unfe){
+    HttpStatusCode statusCode = HttpStatus.NOT_FOUND;
+    return exceptionHandlerResponse.builder()
+            .statusCode(statusCode.value())
+            .statusMessage(HttpStatus.NOT_FOUND.name())
+            .ErrorMessage(unfe.getMessage())
+            .build();
 }
 }

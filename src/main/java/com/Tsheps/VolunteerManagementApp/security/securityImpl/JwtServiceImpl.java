@@ -1,19 +1,23 @@
-package com.Tsheps.VolunteerManagementApp.security;
+package com.Tsheps.VolunteerManagementApp.security.securityImpl;
 
 import com.Tsheps.VolunteerManagementApp.model.Users;
+import com.Tsheps.VolunteerManagementApp.security.JwtService;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
-import org.apache.catalina.User;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
-import java.security.Key;
 import java.util.Date;
 
-public class JwtServiceImpl implements JwtService{
+@RequiredArgsConstructor
+@Service
+public class JwtServiceImpl implements JwtService {
+
         @Value(value = "${jwt.secret}")
         private String secret;
 
