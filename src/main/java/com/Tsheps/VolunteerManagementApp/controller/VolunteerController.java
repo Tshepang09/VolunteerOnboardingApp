@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RequiredArgsConstructor
 @Controller
-@RequestMapping("/api/kc-volunteers/volunteer-portal")
+@RequestMapping("/api/kc-onboarding/volunteers")
 public class VolunteerController {
 
     private final VolunteerService volunteerService;

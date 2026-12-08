@@ -22,17 +22,23 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class AuthController {
     private final AuthService authService;
 
-    @PostMapping("/register")
+    @PostMapping("/staff-register")
     public ResponseEntity<UserResponse> register(@RequestBody RegisterRequest registerRequest){
         log.info("Attempting to register {} {}.", registerRequest.getFirstname(),  registerRequest.getLastname());
         return ResponseEntity.status(HttpStatus.OK).body(authService.registerAdmin(registerRequest));
     }
 
-    @PostMapping("/login")
+    @PostMapping("/staff-login")
     public ResponseEntity<LoginResponse> login (@RequestBody LoginRequest loginRequest){
-        if(loginRequest==null)
+        if(loginRequest==null) {
             throw new UnauthorizedCredentialsException("Please  enter login details.");
+        }
         log.info("Attempting to login.");
-        return ResponseEntity.status(HttpStatus.OK).body(authService.loginAdmin(loginRequest));
+        return ResponseEntity.status(HttpStatus.OK).body(authService.verifyLogin(loginRequest));
     }
+//    @PostMapping("/staff-forgot-password")
+//    public ResponseEntity<UserResponse> forgotPassword(){
+//        return ResponseEntity.status(HttpStatus.OK).body(authService.verifyLogin());
+//
+//    }
 }

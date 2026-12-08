@@ -15,6 +15,10 @@ import com.Tsheps.VolunteerManagementApp.security.JwtService;
 import com.Tsheps.VolunteerManagementApp.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -27,6 +31,7 @@ public class AuthServiceImpl implements AuthService {
     private final PasswordEncoder passwordEncoder;
     private final VolunteerRepo volunteerRepo;
     private final JwtService jwtService;
+    private final AuthenticationManager authenticationManager;
 
     @Override
     public UserResponse registerAdmin(RegisterRequest registerRequest) {
@@ -34,7 +39,7 @@ public class AuthServiceImpl implements AuthService {
             boolean existsAsVolunteer = volunteerRepo.existsByCellNumberOrEmail(registerRequest.getCellNumber(), registerRequest.getEmail());
            if(existsAsVolunteer){
             log.info("Checking if credentials exist in the volunteer database");
-            throw new UnauthorizedCredentialsException("Attempted to register admin with volunteer credentials!");
+            throw new UnauthorizedCredentialsException("Email or cellNumber already exists in volunteer database. Please verify and try again!");
 }
 
 
@@ -54,15 +59,27 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public LoginResponse loginAdmin(LoginRequest loginRequest) {
-        //Testing for email match
-        Users user = userRepo.findByEmail(loginRequest.getEmail());
+    public LoginResponse verifyLogin(LoginRequest loginRequest) {
+//        //Testing for email match
 //        Users user = userRepo.findByEmail(loginRequest.getEmail()).orElseThrow(()-> new InvalidLoginCredentialsException());
+try {
+    //Verify User Login with Authentication
+    authenticationManager.authenticate(
+            new UsernamePasswordAuthenticationToken(
+                    loginRequest.getEmail(),
+                    loginRequest.getPassword())
+    );
 
+} catch (AuthenticationException authException) {
+    throw new InvalidLoginCredentialsException(authException);
+}
         //Testing for password match
-        boolean passwordDoesNotExists = userCredentialsRepo.existsByPassword(loginRequest.getPassword());
-        if(passwordDoesNotExists)
-            throw new InvalidLoginCredentialsException();
+//        boolean passwordDoesNotExists = userCredentialsRepo.existsByPassword(loginRequest.getPassword());
+//        if(!authentication.isAuthenticated()) {
+//            throw new InvalidLoginCredentialsException();
+//        }
+
+        Users user = userRepo.findByEmail(loginRequest.getEmail());
 
         return LoginResponse.builder()
                 .userId(user.getUserId())

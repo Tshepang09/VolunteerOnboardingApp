@@ -28,7 +28,9 @@ public class UserController {
     }
     @GetMapping("/getAll")
     public ResponseEntity<List<UserResponse>> getAllUsers(Authentication auth){
-        log.info("List of users requested by {}", auth.getPrincipal());
+        //Authentication tell you who Spring Security authenticated
+        //HttpServletRequest tells you all about the Http request
+        log.info("List of users requested by {} with role: {}", auth.getName(), auth.getAuthorities());
         return ResponseEntity.status(HttpStatus.OK).body(userService.getAllUsers());
     }
 }

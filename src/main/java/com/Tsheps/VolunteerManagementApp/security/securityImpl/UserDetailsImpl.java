@@ -24,6 +24,8 @@ public class UserDetailsImpl implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+        log.info("Loading username profile: {} ", email);
+
         //Load UserDetails and build UserDetails.User
         Users user  = usersRepo.findByEmail(email);
 

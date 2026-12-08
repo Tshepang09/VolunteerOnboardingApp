@@ -6,5 +6,5 @@ import org.springframework.stereotype.Service;
 @Service
 public interface AuthService {
     public UserResponse registerAdmin(RegisterRequest registerRequest);
-    public LoginResponse loginAdmin(LoginRequest loginRequest);
+    public LoginResponse verifyLogin(LoginRequest loginRequest);
 }

@@ -29,8 +29,13 @@ public class GlobalException extends RuntimeException {
         return ResponseEntity.status(HttpStatus.ALREADY_REPORTED).body(vas.getMessage());
 }
 @ExceptionHandler(InvalidLoginCredentialsException.class)
-    ResponseEntity<String> handleInvalidLoginCredentialsException(InvalidLoginCredentialsException ilce){
-    return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(ilce.getMessage());
+ExceptionHandlerResponse handleInvalidLoginCredentialsException(InvalidLoginCredentialsException ilce){
+    HttpStatusCode statusCode = HttpStatus.UNAUTHORIZED;
+    return ExceptionHandlerResponse.builder()
+            .statusCode(statusCode.value())
+            .ErrorMessage(ilce.getMessage())
+            .statusMessage(HttpStatus.UNAUTHORIZED.name())
+        .build();
 }
 
 @ExceptionHandler(UnauthorizedCredentialsException.class)

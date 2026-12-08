@@ -3,6 +3,7 @@ package com.Tsheps.VolunteerManagementApp.model;
 import com.Tsheps.VolunteerManagementApp.enums.ClassAllocation_1030;
 import com.Tsheps.VolunteerManagementApp.enums.Gender;
 import com.Tsheps.VolunteerManagementApp.enums.ClassAllocation_830;
+import com.Tsheps.VolunteerManagementApp.enums.Role;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -30,6 +31,9 @@ public class Volunteer {
     @Enumerated(EnumType.STRING)
     private Gender gender;
 
+    @Enumerated(EnumType.STRING)
+    private Role role;
+
     @Column(unique = true, nullable = false)
     private String email;
 
@@ -54,6 +58,10 @@ public class Volunteer {
     private void onCreate(){
             this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
+
+        if (role==null) {
+            role = Role.valueOf("VOLUNTEER");
+        }
     }
 
     @PreUpdate
